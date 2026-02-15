@@ -30,8 +30,8 @@ const faqs = [
 
 export function Faq() {
   return (
-    <section id="faq" className="bg-background py-16 sm:py-24">
-      <div className="container">
+    <section id="faq" className="bg-secondary py-16 sm:py-24">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">
             Często zadawane pytania
@@ -40,7 +40,7 @@ export function Faq() {
             Masz pytania? Tutaj znajdziesz odpowiedzi na te najczęstsze.
           </p>
         </div>
-        <Accordion type="single" collapsible className="w-full">
+        <Accordion type="single" collapsible className="w-full max-w-2xl mx-auto">
           {faqs.map((faq, index) => (
             <AccordionItem key={index} value={`item-${index}`}>
               <AccordionTrigger>{faq.question}</AccordionTrigger>
