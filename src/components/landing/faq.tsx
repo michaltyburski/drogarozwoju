@@ -1,0 +1,56 @@
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion';
+
+const faqs = [
+  {
+    question: 'Dla kogo jest przeznaczony coaching?',
+    answer:
+      'Coaching jest dla każdej osoby, która chce świadomie pracować nad swoim rozwojem, osiągać cele zawodowe lub osobiste, poprawić jakość życia i zwiększyć swoją efektywność. Niezależnie od tego, czy jesteś menedżerem, przedsiębiorcą, czy specjalistą - coaching może Ci pomóc.',
+  },
+  {
+    question: 'Jak wygląda pierwsza sesja?',
+    answer:
+      'Pierwsza sesja to tzw. sesja kontraktowa. Jest bezpłatna i trwa około 30-45 minut. Służy wzajemnemu poznaniu się, omówieniu Twoich oczekiwań i celów, a także zasad naszej współpracy. To czas, abyś mógł/mogła zdecydować, czy jestem odpowiednią osobą, aby Ci towarzyszyć w Twojej drodze.',
+  },
+  {
+    question: 'Ile trwa proces coachingowy?',
+    answer:
+      'Długość procesu coachingowego jest indywidualna i zależy od Twoich celów. Zazwyczaj rekomenduję serię od 6 do 12 sesji, odbywających się co 1-2 tygodnie. Pozwala to na głęboką pracę i utrwalenie pozytywnych zmian.',
+  },
+  {
+    question: 'Czy sesje odbywają się online?',
+    answer:
+      'Tak, wszystkie sesje odbywają się w 100% online za pośrednictwem bezpiecznej platformy wideo. Dzięki temu możemy współpracować niezależnie od tego, gdzie się znajdujesz, oszczędzając Twój czas na dojazdy.',
+  },
+];
+
+export function Faq() {
+  return (
+    <section id="faq" className="py-16 sm:py-24">
+      <div className="container max-w-3xl">
+        <div className="text-center mb-12">
+          <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">
+            Często zadawane pytania
+          </h2>
+          <p className="mt-4 text-lg text-muted-foreground">
+            Masz pytania? Tutaj znajdziesz odpowiedzi na te najczęstsze.
+          </p>
+        </div>
+        <Accordion type="single" collapsible className="w-full">
+          {faqs.map((faq, index) => (
+            <AccordionItem key={index} value={`item-${index}`}>
+              <AccordionTrigger>{faq.question}</AccordionTrigger>
+              <AccordionContent className="text-muted-foreground">
+                {faq.answer}
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </div>
+    </section>
+  );
+}
