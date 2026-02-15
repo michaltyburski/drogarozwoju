@@ -30,13 +30,13 @@ const faqs = [
 
 export function Faq() {
   return (
-    <section id="faq" className="bg-secondary py-16 sm:py-24">
+    <section id="faq" className="bg-background py-16 sm:py-24">
       <div className="container max-w-3xl">
         <div className="text-center mb-12">
           <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">
             Często zadawane pytania
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground">
+          <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
             Masz pytania? Tutaj znajdziesz odpowiedzi na te najczęstsze.
           </p>
         </div>
