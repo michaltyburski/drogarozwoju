@@ -31,7 +31,7 @@ const faqs = [
 export function Faq() {
   return (
     <section id="faq" className="bg-background py-16 sm:py-24">
-      <div className="container max-w-3xl">
+      <div className="container">
         <div className="text-center mb-12">
           <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">
             Często zadawane pytania
