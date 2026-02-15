@@ -30,7 +30,7 @@ const valueProps = [
 export function Value() {
   return (
     <section id="wartosci" className="py-16 sm:py-24">
-      <div className="container">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">
             Co zyskasz dzięki współpracy?
@@ -40,7 +40,7 @@ export function Value() {
             jak mogę Ci pomóc.
           </p>
         </div>
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-3 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           {valueProps.map((prop) => (
             <Card key={prop.title} className="text-center">
               <CardHeader>
