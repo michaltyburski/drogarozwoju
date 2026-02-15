@@ -16,7 +16,7 @@ export function Cta() {
   }, []);
 
   return (
-    <section id="cta" className="bg-secondary py-16 sm:py-24">
+    <section id="cta" className="py-16 sm:py-24">
       <div className="container text-center">
         <div className="max-w-2xl mx-auto">
           <div className="mb-8 flex justify-center">
