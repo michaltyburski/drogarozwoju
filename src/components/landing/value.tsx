@@ -4,26 +4,23 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { BarChart3, HeartHandshake, UserCheck } from 'lucide-react';
+import { Anchor, TrendingUp, UserCheck } from 'lucide-react';
 
 const valueProps = [
   {
     icon: <UserCheck className="h-8 w-8 text-chart-1" />,
-    title: 'Spersonalizowane Strategie',
-    description:
-      'Otrzymasz indywidualne podejście i narzędzia dopasowane do Twoich unikalnych celów i wyzwań.',
+    title: 'Klarowność',
+    description: 'Porządek w myśleniu i priorytetach.',
   },
   {
-    icon: <BarChart3 className="h-8 w-8 text-chart-1" />,
-    title: 'Zwiększona Pewność Siebie',
-    description:
-      'Wzmocnisz swoje poczucie własnej wartości i odważniej będziesz podejmować decyzje w życiu i pracy.',
+    icon: <TrendingUp className="h-8 w-8 text-chart-1" />,
+    title: 'Sprawczość',
+    description: 'Decyzje, za którymi możesz stanąć.',
   },
   {
-    icon: <HeartHandshake className="h-8 w-8 text-chart-1" />,
-    title: 'Równowaga Życie-Praca',
-    description:
-      'Nauczysz się zarządzać energią i czasem, aby znaleźć harmonię między życiem zawodowym a prywatnym.',
+    icon: <Anchor className="h-8 w-8 text-chart-1" />,
+    title: 'Trwałość',
+    description: 'Zmiany, które da się utrzymać.',
   },
 ];
 
@@ -40,7 +37,7 @@ export function Value() {
             jak mogę Ci pomóc.
           </p>
         </div>
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 md:grid-cols-3">
           {valueProps.map((prop) => (
             <Card key={prop.title} className="text-center">
               <CardHeader>
