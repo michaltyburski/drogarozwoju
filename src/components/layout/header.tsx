@@ -18,7 +18,7 @@ const navLinks = [
   { href: '#opinie', label: 'Opinie' },
   { href: '#jak-pracuje', label: 'Jak pracuję' },
   { href: '#faq', label: 'FAQ' },
-  { href: '#o-mnie', label: 'O mnie' },
+  { href: '/o-mnie', label: 'O mnie' },
 ];
 
 function NavMenu({ isMobile = false }: { isMobile?: boolean }) {
