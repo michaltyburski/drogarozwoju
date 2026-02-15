@@ -14,10 +14,10 @@ import {
 import { cn } from '@/lib/utils';
 
 const navLinks = [
-  { href: '#wartosci', label: 'Wartości' },
-  { href: '#opinie', label: 'Opinie' },
-  { href: '#jak-pracuje', label: 'Jak pracuję' },
-  { href: '#faq', label: 'FAQ' },
+  { href: '/#wartosci', label: 'Wartości' },
+  { href: '/#opinie', label: 'Opinie' },
+  { href: '/#jak-pracuje', label: 'Jak pracuję' },
+  { href: '/#faq', label: 'FAQ' },
   { href: '/o-mnie', label: 'O mnie' },
 ];
 
