@@ -5,6 +5,7 @@ import { Value } from '@/components/landing/value';
 import { Testimonials } from '@/components/landing/testimonials';
 import { Faq } from '@/components/landing/faq';
 import { Cta } from '@/components/landing/cta';
+import { HowIWork } from '@/components/landing/how-i-work';
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
         <Hero />
         <Value />
         <Testimonials />
+        <HowIWork />
         <Faq />
         <Cta />
       </main>

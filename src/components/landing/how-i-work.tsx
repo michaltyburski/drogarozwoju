@@ -1,0 +1,65 @@
+import {
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+
+const steps = [
+  {
+    step: 1,
+    title: 'Zaczynamy od rozmowy',
+    description:
+      'Na spokojnie. Opowiadasz, z czym przychodzisz i czego potrzebujesz. Nie musisz wiedzieć „co dokładnie chcesz zmienić”.',
+  },
+  {
+    step: 2,
+    title: 'Porządkujemy sytuację',
+    description:
+      'Razem nazywamy to, co jest teraz ważne, a co tylko zabiera energię. Oddzielamy fakty od chaosu w głowie.',
+  },
+  {
+    step: 3,
+    title: 'Wybieramy jeden kierunek',
+    description:
+      'Nie wszystko naraz. Skupiamy się na tym, co da największą różnicę. Przekładamy to na decyzje i działania.',
+  },
+  {
+    step: 4,
+    title: 'Wychodzisz z jasnością',
+    description:
+      'Co dalej, na czym się oprzeć i co możesz zrobić po swojemu. Bez presji. Bez gotowych recept. W Twoim tempie.',
+  },
+];
+
+export function HowIWork() {
+  return (
+    <section id="jak-pracuje" className="py-16 sm:py-24">
+      <div className="container">
+        <div className="text-center mb-12">
+          <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">
+            Jak pracuję?
+          </h2>
+          <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
+            Proces dopasowany do Ciebie, krok po kroku.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+          {steps.map((step) => (
+            <Card key={step.step} className="text-center">
+              <CardHeader>
+                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-secondary">
+                  <span className="text-2xl font-bold text-secondary-foreground">{step.step}</span>
+                </div>
+                <CardTitle>{step.title}</CardTitle>
+                <CardDescription className="pt-2">
+                  {step.description}
+                </CardDescription>
+              </CardHeader>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
