@@ -16,8 +16,9 @@ import { cn } from '@/lib/utils';
 const navLinks = [
   { href: '#wartosci', label: 'Wartości' },
   { href: '#opinie', label: 'Opinie' },
+  { href: '#jak-pracuje', label: 'Jak pracuję' },
   { href: '#faq', label: 'FAQ' },
-  { href: '#cta', label: 'Kontakt' },
+  { href: '#o-mnie', label: 'O mnie' },
 ];
 
 function NavMenu({ isMobile = false }: { isMobile?: boolean }) {
