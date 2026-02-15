@@ -40,7 +40,7 @@ export function Value() {
             jak mogę Ci pomóc.
           </p>
         </div>
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-3 max-w-5xl mx-auto">
           {valueProps.map((prop) => (
             <Card key={prop.title} className="text-center">
               <CardHeader>
