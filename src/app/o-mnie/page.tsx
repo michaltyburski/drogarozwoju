@@ -2,6 +2,7 @@ import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Cta } from '@/components/landing/cta';
 
 export default function AboutMePage() {
   const aboutImage = PlaceHolderImages.find(
@@ -62,6 +63,7 @@ export default function AboutMePage() {
             </div>
           </div>
         </section>
+        <Cta />
       </main>
       <Footer />
     </div>
