@@ -29,36 +29,31 @@ export default function AboutMePage() {
                 )}
               </div>
               <div className="space-y-6 md:col-span-2">
-                <h1 className="font-headline text-4xl font-bold tracking-tight sm:text-5xl">
-                  Cześć, jestem Michał.
-                </h1>
                 <div className="space-y-4 text-lg text-muted-foreground">
                   <p>
-                    Przez kilkanaście lat pracowałem w dynamicznym świecie biznesu,
-                    zarządzając zespołami i projektami w międzynarodowych
-                    korporacjach. Widziałem z bliska, jak wielką presję i
-                    wyzwania niesie ze sobą dążenie do sukcesu. Zauważyłem też,
-                    jak często w tym pędzie gubimy kontakt z samym sobą,
-                    swoimi wartościami i prawdziwymi potrzebami.
+                    Mam na imię Michał i przez wiele lat żyłem tak, jak myślałem, że „trzeba”.
+                    Realizowałem kolejne cele, miałem dobrą pracę, znajomych, plany zakładania rodziny ... ale w środku czułem, że coś jest nie tak.
                   </p>
                   <p>
-                    Te doświadczenia stały się fundamentem mojej drogi jako
-                    coacha. Zrozumiałem, że prawdziwy rozwój nie polega na
-                    nieustannym parciu do przodu za wszelką cenę, ale na
-                    świadomym, zrównoważonym wzroście, który daje poczucie
-                    sensu i spełnienia.
+                    Początkowo nie wiedziałem co to jest. Z zewnątrz wszystko wyglądało dobrze ale w środku był głos, który mówił, że ukrywam się za maskami i nie jestem w zgodzie ze sobą.
                   </p>
                   <p>
-                    Dziś, jako certyfikowany coach, towarzyszę liderom,
-                    menedżerom i specjalistom w ich własnej podróży. Pomagam im
-                    odnaleźć klarowność w chaosie, odzyskać sprawczość i
-                    wprowadzać trwałe zmiany, które są zgodne z ich
-                    wewnętrznym kompasem.
+                    Na początku ten głos tylko szeptał. Łatwo go było zagłuszyć. Potem zaczął krzyczeć i trząść całym moim życiem, które ostatecznie zaczęło się walić.
                   </p>
                   <p>
-                    Wierzę, że każdy z nas ma w sobie potencjał do życia i
-                    pracy w zgodzie ze sobą. Moją misją jest pomagać Ci go
-                    odkryć i w pełni wykorzystać.
+                    Aż w końcu przyszedł moment, kiedy zrozumiałem, że zmiana nie wydarzy się sama. Zacząłem się zatrzymywać i częściej pytać siebie, czego naprawdę chcę. To nie była prosta droga — czasem było więcej znaków zapytania niż odpowiedzi. Próbowałem różnych metod, warsztatów, doświadczeń. Szukałem głównie na zewnętrz, ale ostatecznie najwięcej odnalazłem w sobie.
+                    I właśnie wtedy zrozumiałem coś ważnego: trwała zmiana nie zaczyna się na zewnątrz. Zaczyna się w środku — od samoświadomości.
+                  </p>
+                  <p>
+                    Dziś towarzyszę ludziom w procesie. odkrywania tego, co jest ich własne. Pomagam w nazywaniu wartości i projektowaniu życia, które jest spójne i pełne sensu.
+                    Nie daję gotowych odpowiedzi, bo wierzę, że każdy je w sobie ma.
+                    Moim zadaniem jest stworzyć przestrzeń, w której możesz usłyszeć siebie wyraźniej.
+                  </p>
+                   <p>
+                    Wiem, jak trudno zrobić pierwszy krok, kiedy coś w środku woła o zmianę. Wiem też, jak ogromną różnicę robi to, gdy obok jest ktoś — spokojny, uważny, wspierający.
+                  </p>
+                  <p>
+                    Jeśli czujesz, że to dobry moment, żeby przyjrzeć się sobie i temu, dokąd chcesz iść, jestem tu, by Ci w tym towarzyszyć.
                   </p>
                 </div>
               </div>
