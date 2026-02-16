@@ -30,8 +30,10 @@ export default function AboutMePage() {
               </div>
               <div className="space-y-6 md:col-span-2">
                 <div className="space-y-4 text-lg text-muted-foreground">
-                  <p>
+                  <p className="text-xl font-semibold text-foreground">
                     Mam na imię Michał i przez wiele lat żyłem tak, jak myślałem, że „trzeba”.
+                  </p>
+                  <p>
                     Realizowałem kolejne cele, miałem dobrą pracę, znajomych, plany zakładania rodziny ... ale w środku czułem, że coś jest nie tak.
                   </p>
                   <p>
