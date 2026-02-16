@@ -32,6 +32,20 @@ const testimonials = [
       'Zawsze bałam się wystąpień publicznych. Po kilku spotkaniach moja pewność siebie wzrosła nie do poznania. Teraz prezentacje to dla mnie czysta przyjemność.',
     avatarId: 'testimonial-3',
   },
+  {
+    name: 'Katarzyna P.',
+    title: 'Project Manager',
+    quote:
+      'Praca z Michałem pomogła mi odkryć moje mocne strony i odzyskać pewność siebie. Nauczyłam się lepiej zarządzać stresem i asertywnie komunikować swoje potrzeby w zespole.',
+    avatarId: 'testimonial-4',
+  },
+  {
+    name: 'Paweł Z.',
+    title: 'Programista',
+    quote:
+      'Sesje pozwoliły mi spojrzeć na moją ścieżkę kariery z zupełnie innej strony. Zrozumiałem, co jest dla mnie naprawdę ważne i podjąłem kluczowe decyzje dotyczące dalszego rozwoju.',
+    avatarId: 'testimonial-5',
+  },
 ];
 
 export function Testimonials() {
