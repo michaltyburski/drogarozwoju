@@ -48,7 +48,15 @@ export default function AboutMePage() {
                     I właśnie wtedy zrozumiałem coś ważnego: trwała zmiana nie zaczyna się na zewnątrz. Zaczyna się w środku — od samoświadomości.
                   </p>
                   <p>
-                    Dziś towarzyszę ludziom w procesie. odkrywania tego, co jest ich własne. Pomagam w nazywaniu wartości i projektowaniu życia, które jest spójne i pełne sensu.
+                    Dziś towarzyszę ludziom w procesie odkrywania tego, co jest ich własne. 
+                    Pomagam w nazywaniu wartości i projektowaniu życia, które jest spójne i pełne sensu.
+                  </p>
+                  
+                  <p>
+                    Jestem certyfikowanym coachem ICF oraz ukończyłem szereg różnych szkoleń i warsztatów pogłębiających moje umiejętności i wiedzę.
+                    Współtworzę krąg według metody Scotta Pecka, organizuję męskie zjazdy, trzymam przestrzenie rozwojowe i piszę newsletter.
+
+
                     Nie daję gotowych odpowiedzi, bo wierzę, że każdy je w sobie ma.
                     Moim zadaniem jest stworzyć przestrzeń, w której możesz usłyszeć siebie wyraźniej.
                   </p>
