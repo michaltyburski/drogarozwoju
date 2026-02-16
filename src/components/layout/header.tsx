@@ -4,7 +4,7 @@ import * as React from 'react';
 import Link from 'next/link';
 import { Leaf, Menu } from 'lucide-react';
 
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import {
   Sheet,
   SheetContent,
@@ -22,24 +22,43 @@ const navLinks = [
 ];
 
 function NavMenu({ isMobile = false }: { isMobile?: boolean }) {
-  const Comp = isMobile ? SheetClose : 'a';
   return (
     <nav
       className={cn(
         'flex items-center gap-4',
-        isMobile ? 'flex-col gap-6 text-lg' : 'hidden md:flex'
+        isMobile ? 'flex-col items-stretch gap-6 text-lg' : 'hidden md:flex'
       )}
     >
-      {navLinks.map(({ href, label }) => (
-        <Button key={href} variant="ghost" asChild>
-          <Link href={href}>{label}</Link>
-        </Button>
-      ))}
+      {navLinks.map(({ href, label }) => {
+        if (isMobile) {
+          return (
+            <SheetClose asChild key={href}>
+              <Link
+                href={href}
+                className={cn(buttonVariants({ variant: 'ghost' }))}
+              >
+                {label}
+              </Link>
+            </SheetClose>
+          );
+        }
+        return (
+          <Button key={href} variant="ghost" asChild>
+            <Link href={href}>{label}</Link>
+          </Button>
+        );
+      })}
     </nav>
   );
 }
 
 export function Header() {
+  const [mounted, setMounted] = React.useState(false);
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-14 max-w-screen-2xl items-center">
@@ -52,19 +71,23 @@ export function Header() {
 
         <div className="flex flex-1 items-center justify-end space-x-2">
           <NavMenu />
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="md:hidden">
-                <Menu className="h-5 w-5" />
-                <span className="sr-only">Toggle Menu</span>
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right">
-              <div className="p-4 pt-12">
-                <NavMenu isMobile />
-              </div>
-            </SheetContent>
-          </Sheet>
+          {mounted ? (
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" className="md:hidden">
+                  <Menu className="h-5 w-5" />
+                  <span className="sr-only">Toggle Menu</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right">
+                <div className="p-4 pt-12">
+                  <NavMenu isMobile />
+                </div>
+              </SheetContent>
+            </Sheet>
+          ) : (
+            <div className="h-10 w-10 md:hidden" />
+          )}
         </div>
       </div>
     </header>
