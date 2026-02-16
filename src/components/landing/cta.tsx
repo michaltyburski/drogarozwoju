@@ -38,6 +38,10 @@ export function Cta() {
             calLink="michał-tyburski/rozmowa"
             config={{
               layout: 'month_view',
+              theme: 'light',
+              colors: {
+                brandingColor: '#418269',
+              },
             }}
           />
         </div>
