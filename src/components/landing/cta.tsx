@@ -17,8 +17,8 @@ export function Cta() {
 
   return (
     <section id="cta" className="py-16 sm:py-24">
-      <div className="container px-4 text-center sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
           <div className="mb-8 flex justify-center">
             <div className="relative">
               <Quote className="absolute -left-4 -top-2 h-8 w-8 text-primary/50" />
