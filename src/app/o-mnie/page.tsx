@@ -13,7 +13,7 @@ export default function AboutMePage() {
       <Header />
       <main className="flex-1">
         <section className="py-16 sm:py-24">
-          <div className="container">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-3">
               <div className="md:col-span-1">
                 {aboutImage && (
