@@ -3,6 +3,8 @@ import { Footer } from '@/components/layout/footer';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Cta } from '@/components/landing/cta';
+import { Separator } from '@/components/ui/separator';
+import { Badge } from '@/components/ui/badge';
 
 export default function AboutMePage() {
   const aboutImage = PlaceHolderImages.find(
@@ -15,7 +17,7 @@ export default function AboutMePage() {
       <main className="flex-1">
         <section className="py-16 sm:py-24">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-3">
+            <div className="grid grid-cols-1 items-start gap-12 md:grid-cols-3">
               <div className="md:col-span-1">
                 {aboutImage && (
                   <div className="relative aspect-[3/4] w-full max-w-sm mx-auto">
@@ -51,12 +53,7 @@ export default function AboutMePage() {
                     Dziś towarzyszę ludziom w procesie odkrywania tego, co jest ich własne. 
                     Pomagam w nazywaniu wartości i projektowaniu życia, które jest spójne i pełne sensu.
                   </p>
-                  
                   <p>
-                    Jestem certyfikowanym coachem ICF oraz ukończyłem szereg różnych szkoleń i warsztatów pogłębiających moje umiejętności i wiedzę.
-                    Współtworzę krąg według metody Scotta Pecka, organizuję męskie zjazdy, trzymam przestrzenie rozwojowe i piszę newsletter.
-
-
                     Nie daję gotowych odpowiedzi, bo wierzę, że każdy je w sobie ma.
                     Moim zadaniem jest stworzyć przestrzeń, w której możesz usłyszeć siebie wyraźniej.
                   </p>
@@ -66,6 +63,18 @@ export default function AboutMePage() {
                   <p>
                     Jeśli czujesz, że to dobry moment, żeby przyjrzeć się sobie i temu, dokąd chcesz iść, jestem tu, by Ci w tym towarzyszyć.
                   </p>
+                </div>
+                <Separator className="my-8" />
+                <div className="space-y-4 rounded-lg bg-secondary p-6">
+                    <h3 className="font-semibold text-secondary-foreground">Moje doświadczenie i kwalifikacje</h3>
+                    <p className="text-muted-foreground">
+                      Jestem certyfikowanym coachem ICF. Ukończyłem szereg szkoleń i warsztatów pogłębiających moje umiejętności. Aktywnie współtworzę kręgi rozwojowe, organizuję męskie zjazdy i prowadzę newsletter.
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                        <Badge variant="secondary">Certyfikowany Coach ICF</Badge>
+                        <Badge variant="secondary">Facylitator Kręgów</Badge>
+                        <Badge variant="secondary">Rozwój Osobisty</Badge>
+                    </div>
                 </div>
               </div>
             </div>

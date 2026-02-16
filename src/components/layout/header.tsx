@@ -17,11 +17,13 @@ const navLinks = [
   { href: '/#wartosci', label: 'Wartości' },
   { href: '/#opinie', label: 'Opinie' },
   { href: '/#jak-pracuje', label: 'Jak pracuję' },
+  { href: '/#oferta', label: 'Oferta' },
   { href: '/#faq', label: 'FAQ' },
   { href: '/o-mnie', label: 'O mnie' },
 ];
 
 function NavMenu({ isMobile = false }: { isMobile?: boolean }) {
+  const LinkComponent = isMobile ? SheetClose : React.Fragment;
   return (
     <nav
       className={cn(
@@ -30,21 +32,25 @@ function NavMenu({ isMobile = false }: { isMobile?: boolean }) {
       )}
     >
       {navLinks.map(({ href, label }) => {
-        if (isMobile) {
-          return (
-            <SheetClose asChild key={href}>
-              <Link
-                href={href}
-                className={cn(buttonVariants({ variant: 'ghost' }))}
-              >
-                {label}
-              </Link>
-            </SheetClose>
-          );
-        }
-        return (
+        const link = (
+          <Link
+            href={href}
+            className={cn(
+              buttonVariants({ variant: 'ghost' }),
+              isMobile && 'w-full text-left'
+            )}
+          >
+            {label}
+          </Link>
+        );
+
+        return isMobile ? (
+          <SheetClose asChild key={href}>
+            {link}
+          </SheetClose>
+        ) : (
           <Button key={href} variant="ghost" asChild>
-            <Link href={href}>{label}</Link>
+            {link}
           </Button>
         );
       })}
