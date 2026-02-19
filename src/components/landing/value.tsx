@@ -20,7 +20,7 @@ const valueProps = [
   {
     icon: <Anchor className="h-8 w-8 text-chart-1" />,
     title: 'Trwałość',
-    description: 'Zmiany, które da się utrzymać.',
+    description: 'Zmiany, które zostają na dłużej.',
   },
 ];
 
