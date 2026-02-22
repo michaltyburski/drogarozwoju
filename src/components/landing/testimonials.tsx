@@ -57,7 +57,7 @@ export function Testimonials() {
             Co mówią moi klienci?
           </h2>
           <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
-            Twoja transformacja jest moim największym sukcesem.
+            Przestrzeń, w której dzieją się zmiany.
           </p>
         </div>
         <Carousel

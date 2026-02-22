@@ -10,7 +10,8 @@ const steps = [
     step: 1,
     title: 'Zaczynamy od rozmowy',
     description:
-      'Opowiadasz, z czym przychodzisz i co jest dla Ciebie teraz ważne. Nie musisz mieć gotowego celu ani wiedzieć, „co dokładnie chcesz zmienić”.',
+      'Opowiadasz z czym przychodzisz i co jest dla Ciebie teraz ważne.\n ' +
+      'Nie musisz mieć gotowego celu ani wiedzieć, „co dokładnie chcesz zmienić”.',
   },
   {
     step: 2,
