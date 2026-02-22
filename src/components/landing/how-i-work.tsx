@@ -10,25 +10,25 @@ const steps = [
     step: 1,
     title: 'Zaczynamy od rozmowy',
     description:
-      'Na spokojnie. Opowiadasz, z czym przychodzisz i czego potrzebujesz. Nie musisz wiedzieć „co dokładnie chcesz zmienić”.',
+      'Opowiadasz, z czym przychodzisz i co jest dla Ciebie teraz ważne. Nie musisz mieć gotowego celu ani wiedzieć, „co dokładnie chcesz zmienić”.',
   },
   {
     step: 2,
     title: 'Porządkujemy sytuację',
     description:
-      'Razem nazywamy to, co jest teraz ważne, a co tylko zabiera energię. Oddzielamy fakty od chaosu w głowie.',
+      'Przyglądamy się temu, co jest dla Ciebie istotne, a co rozprasza uwagę lub energię. Oddzielamy fakty, przekonania i emocje, by zobaczyć pełniejszy obraz.',
   },
   {
     step: 3,
     title: 'Wybieramy jeden kierunek',
     description:
-      'Nie wszystko naraz. Skupiamy się na tym, co da największą różnicę. Przekładamy to na decyzje i działania.',
+      'Skupiamy się na obszarze, który w tym momencie ma dla Ciebie największe znaczenie. Przekładamy wnioski na decyzje i możliwe działania.',
   },
   {
     step: 4,
     title: 'Wychodzisz z jasnością',
     description:
-      'Co dalej, na czym się oprzeć i co możesz zrobić po swojemu. Bez presji. Bez gotowych recept. W Twoim tempie.',
+      'Z większym zrozumieniem swojej sytuacji, możliwych kierunków i kolejnych kroków. To Ty decydujesz, co dalej i w jakim tempie.',
   },
 ];
 
