@@ -25,7 +25,7 @@ const pricingTiers = [
   },
   {
     name: 'Sesja Pojedyncza',
-    price: '300 PLN',
+    price: '250 PLN',
     description: 'Gdy potrzebujesz doraźnego wsparcia lub nowej perspektywy.',
     features: [
       '60-75 minut sesji online',
@@ -37,8 +37,8 @@ const pricingTiers = [
   },
   {
     name: 'Pakiet 4 Sesji',
-    price: '1100 PLN',
-    description: 'Rekomendowany do głębszej i regularnej pracy nad celem.',
+    price: '900 PLN',
+    description: 'Regularne spotkania, które pomagają utrzymać kierunek.',
     features: [
       '4 sesje po 60-75 minut',
       'Regularne spotkania co 1-2 tygodnie',
@@ -64,12 +64,7 @@ export function Pricing() {
         </div>
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3 mx-auto max-w-sm md:max-w-4xl lg:max-w-5xl">
           {pricingTiers.map((tier) => (
-            <Card
-              key={tier.name}
-              className={`flex flex-col ${
-                tier.featured ? 'border-primary shadow-lg' : ''
-              }`}
-            >
+            <Card key={tier.name} className="flex flex-col border-primary shadow-lg">
               <CardHeader>
                 <CardTitle>{tier.name}</CardTitle>
                 <CardDescription>{tier.description}</CardDescription>
@@ -86,11 +81,7 @@ export function Pricing() {
                 </ul>
               </CardContent>
               <CardFooter>
-                <Button
-                  className="w-full"
-                  variant={tier.featured ? 'default' : 'outline'}
-                  asChild
-                >
+                <Button className="w-full" variant="default" asChild>
                   <Link href="#cta">{tier.cta}</Link>
                 </Button>
               </CardFooter>
