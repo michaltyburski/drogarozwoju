@@ -23,7 +23,6 @@ const navLinks = [
 ];
 
 function NavMenu({ isMobile = false }: { isMobile?: boolean }) {
-  const LinkComponent = isMobile ? SheetClose : React.Fragment;
   return (
     <nav
       className={cn(
