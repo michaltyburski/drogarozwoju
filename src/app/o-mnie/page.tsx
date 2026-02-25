@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import Image from 'next/image';
@@ -5,6 +6,31 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Cta } from '@/components/landing/cta';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
+import { siteConfig } from '@/lib/seo';
+
+export const metadata: Metadata = {
+  title: 'O mnie',
+  description:
+    'Poznaj moje doświadczenie i podejście do coachingu. Sprawdź, jak pracuję i czy ten styl współpracy będzie dla Ciebie odpowiedni.',
+  alternates: {
+    canonical: '/o-mnie',
+  },
+  openGraph: {
+    title: `${siteConfig.name} - o mnie`,
+    description:
+      'Poznaj moje doświadczenie i podejście do coachingu. Sprawdź, jak pracuję i czy ten styl współpracy będzie dla Ciebie odpowiedni.',
+    url: '/o-mnie',
+    siteName: siteConfig.name,
+    locale: siteConfig.locale,
+    type: 'profile',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${siteConfig.name} - o mnie`,
+    description:
+      'Poznaj moje doświadczenie i podejście do coachingu. Sprawdź, jak pracuję i czy ten styl współpracy będzie dla Ciebie odpowiedni.',
+  },
+};
 
 export default function AboutMePage() {
   const aboutImage = PlaceHolderImages.find(
