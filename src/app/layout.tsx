@@ -1,11 +1,31 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
+import { getSiteUrl, siteConfig } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Droga Rozwoju',
-  description:
-    'Indywidualny coaching dla profesjonalistów i osób pragnących świadomego rozwoju.',
+  metadataBase: new URL(getSiteUrl()),
+  title: {
+    default: siteConfig.name,
+    template: `%s | ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    title: siteConfig.name,
+    description: siteConfig.description,
+    url: '/',
+    siteName: siteConfig.name,
+    locale: siteConfig.locale,
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: siteConfig.name,
+    description: siteConfig.description,
+  },
 };
 
 export default function RootLayout({
@@ -13,8 +33,38 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        name: siteConfig.name,
+        url: getSiteUrl(),
+      },
+      {
+        '@type': 'ProfessionalService',
+        name: siteConfig.name,
+        serviceType: 'Coaching indywidualny',
+        areaServed: 'PL',
+        url: getSiteUrl(),
+      },
+      {
+        '@type': 'WebSite',
+        name: siteConfig.name,
+        url: getSiteUrl(),
+        inLanguage: 'pl-PL',
+      },
+    ],
+  };
+
   return (
     <html lang="pl">
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <body className="font-body antialiased">
         {children}
         <Toaster />
