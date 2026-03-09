@@ -3,6 +3,7 @@ export const siteConfig = {
   shortName: 'Droga Rozwoju',
   description:
     'Indywidualny coaching dla profesjonalistów i osób pragnących świadomego rozwoju.',
+  authorName: 'Michał Tyburski',
   locale: 'pl_PL',
   type: 'website',
 };

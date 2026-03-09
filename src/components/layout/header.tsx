@@ -19,6 +19,7 @@ const navLinks = [
   { href: '/#jak-pracuje', label: 'Jak pracuję' },
   { href: '/#oferta', label: 'Oferta' },
   { href: '/#faq', label: 'FAQ' },
+  { href: '/blog', label: 'Blog' },
   { href: '/o-mnie', label: 'O mnie' },
 ];
 
