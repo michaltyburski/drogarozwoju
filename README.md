@@ -78,6 +78,28 @@ Repozytorium jest przygotowane pod dalsze prace SEO i content:
 - landingi tematyczne pod konkretne intencje użytkowników,
 - rozwój sekcji produktowej (np. ebooki, nagrania).
 
+## Blog i publikacja wpisów
+
+Blog działa w oparciu o pliki Markdown w katalogu `content/blog`.
+
+- Lista wpisów jest dostępna pod `/blog`
+- Każdy opublikowany wpis ma adres `/blog/[slug]`
+- Wzór nowego wpisu znajduje się w `content/blog/_template.md`
+
+Minimalny workflow publikacji:
+
+1. Skopiuj `content/blog/_template.md` do nowego pliku `.md`
+2. Uzupełnij `title`, `description`, `date`, `slug`, `tags`
+3. Ustaw `published: true`
+4. Dodaj treść w Markdown
+
+Wpisy oznaczone jako `published: true` są automatycznie:
+
+- widoczne na liście bloga,
+- generowane jako statyczne strony,
+- dodawane do `sitemap.xml`,
+- wyposażane w metadata SEO i structured data typu `Article`.
+
 ## Jakość i workflow
 
 Przed merge do `main` rekomendowany minimalny check:
