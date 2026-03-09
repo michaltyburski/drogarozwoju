@@ -3,7 +3,9 @@ import { notFound } from 'next/navigation';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { Badge } from '@/components/ui/badge';
+import { BlogBreadcrumbs } from '@/components/blog/blog-breadcrumbs';
 import { BlogPostContent } from '@/components/blog/blog-post-content';
+import { BlogPostCta } from '@/components/blog/blog-post-cta';
 import { getPublishedBlogPostBySlug, getPublishedBlogPosts } from '@/lib/blog';
 import { getAbsoluteUrl, siteConfig } from '@/lib/seo';
 
@@ -74,21 +76,48 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const articleUrl = getAbsoluteUrl(`/blog/${post.slug}`);
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: post.title,
-    description: post.description,
-    datePublished: post.date,
-    dateModified: post.updatedAt ?? post.date,
-    author: {
-      '@type': 'Person',
-      name: siteConfig.authorName,
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: siteConfig.name,
-      url: getAbsoluteUrl('/'),
-    },
-    mainEntityOfPage: articleUrl,
+    '@graph': [
+      {
+        '@type': 'Article',
+        headline: post.title,
+        description: post.description,
+        datePublished: post.date,
+        dateModified: post.updatedAt ?? post.date,
+        author: {
+          '@type': 'Person',
+          name: siteConfig.authorName,
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: siteConfig.name,
+          url: getAbsoluteUrl('/'),
+        },
+        mainEntityOfPage: articleUrl,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Strona glowna',
+            item: getAbsoluteUrl('/'),
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Blog',
+            item: getAbsoluteUrl('/blog'),
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: post.title,
+            item: articleUrl,
+          },
+        ],
+      },
+    ],
   };
 
   return (
@@ -98,7 +127,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <article className="py-16 sm:py-24">
           <div className="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl">
-              <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+              <BlogBreadcrumbs currentLabel={post.title} />
+              <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
                 <time dateTime={post.date}>{formatDate(post.date)}</time>
                 <span aria-hidden="true">•</span>
                 <span>{post.readingTimeMinutes} min czytania</span>
@@ -122,6 +152,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
             <div className="mt-12 max-w-3xl">
               <BlogPostContent content={post.content} />
+              <BlogPostCta />
             </div>
           </div>
         </article>
