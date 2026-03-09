@@ -8,8 +8,8 @@
  * - GenerateMotivationalSnippetOutput - The return type for the generateMotivationalSnippet function.
  */
 
-import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import { getAi, isAiConfigured } from '@/ai/genkit';
+import { z } from 'genkit';
 
 /**
  * Represents the input for the motivational snippet generation flow.
@@ -27,6 +27,49 @@ const GenerateMotivationalSnippetOutputSchema = z.object({
 });
 export type GenerateMotivationalSnippetOutput = z.infer<typeof GenerateMotivationalSnippetOutputSchema>;
 
+const FALLBACK_SNIPPET = 'Zacznij swoją podróż ku lepszemu jutru już dziś.';
+
+let generateMotivationalSnippetFlow:
+  | ((
+      input: GenerateMotivationalSnippetInput
+    ) => Promise<GenerateMotivationalSnippetOutput>)
+  | null = null;
+
+function getGenerateMotivationalSnippetFlow() {
+  if (generateMotivationalSnippetFlow) {
+    return generateMotivationalSnippetFlow;
+  }
+
+  const ai = getAi();
+
+  if (!ai) {
+    return null;
+  }
+
+  const motivationalSnippetPrompt = ai.definePrompt({
+    name: 'motivationalSnippetPrompt',
+    input: { schema: GenerateMotivationalSnippetInputSchema },
+    output: { schema: GenerateMotivationalSnippetOutputSchema },
+    prompt: `Jesteś ekspertem w motywowaniu i rozwoju osobistym. Twoim zadaniem jest stworzenie krótkiego, subtelnego i inspirującego cytatu motywacyjnego w języku polskim, który promuje rozwój osobisty i profesjonalizm. Cytat powinien być zwięzły i zachęcający do działania, ale bez używania zbyt agresywnego języka sprzedażowego.
+
+Wygeneruj odpowiedź w formacie JSON zgodnym ze schematem wyjściowym.`,
+  });
+
+  generateMotivationalSnippetFlow = ai.defineFlow(
+    {
+      name: 'generateMotivationalSnippetFlow',
+      inputSchema: GenerateMotivationalSnippetInputSchema,
+      outputSchema: GenerateMotivationalSnippetOutputSchema,
+    },
+    async (input) => {
+      const { output } = await motivationalSnippetPrompt(input);
+      return output!;
+    }
+  );
+
+  return generateMotivationalSnippetFlow;
+}
+
 /**
  * Generates a subtle and motivational snippet in Polish, focusing on themes of personal growth and professionalism.
  * This function wraps the Genkit flow for external calls.
@@ -37,35 +80,15 @@ export type GenerateMotivationalSnippetOutput = z.infer<typeof GenerateMotivatio
 export async function generateMotivationalSnippet(
   input: GenerateMotivationalSnippetInput
 ): Promise<GenerateMotivationalSnippetOutput> {
-  return generateMotivationalSnippetFlow(input);
-}
-
-/**
- * Defines the Genkit prompt for generating motivational snippets.
- * It instructs the LLM to create a short, subtle, and inspiring quote in Polish,
- * promoting personal growth and professionalism, without aggressive sales language.
- */
-const motivationalSnippetPrompt = ai.definePrompt({
-  name: 'motivationalSnippetPrompt',
-  input: {schema: GenerateMotivationalSnippetInputSchema},
-  output: {schema: GenerateMotivationalSnippetOutputSchema},
-  prompt: `Jesteś ekspertem w motywowaniu i rozwoju osobistym. Twoim zadaniem jest stworzenie krótkiego, subtelnego i inspirującego cytatu motywacyjnego w języku polskim, który promuje rozwój osobisty i profesjonalizm. Cytat powinien być zwięzły i zachęcający do działania, ale bez używania zbyt agresywnego języka sprzedażowego.
-
-Wygeneruj odpowiedź w formacie JSON zgodnym ze schematem wyjściowym.`,
-});
-
-/**
- * Defines the Genkit flow for generating motivational snippets.
- * This flow takes no direct input and uses the 'motivationalSnippetPrompt' to generate the text.
- */
-const generateMotivationalSnippetFlow = ai.defineFlow(
-  {
-    name: 'generateMotivationalSnippetFlow',
-    inputSchema: GenerateMotivationalSnippetInputSchema,
-    outputSchema: GenerateMotivationalSnippetOutputSchema,
-  },
-  async input => {
-    const {output} = await motivationalSnippetPrompt(input);
-    return output!;
+  if (!isAiConfigured) {
+    return { snippet: FALLBACK_SNIPPET };
   }
-);
+
+  const flow = getGenerateMotivationalSnippetFlow();
+
+  if (!flow) {
+    return { snippet: FALLBACK_SNIPPET };
+  }
+
+  return flow(input);
+}
