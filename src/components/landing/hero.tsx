@@ -9,7 +9,7 @@ export function Hero() {
   );
 
   return (
-    <section className="relative h-[calc(100dvh-3.5rem)] w-full">
+    <section className="relative h-[calc(100dvh-8rem)] min-h-[32rem] w-full sm:h-[calc(100dvh-9rem)] lg:h-[calc(100dvh-10rem)]">
       {heroImage && (
         <Image
           src={heroImage.imageUrl}
@@ -24,13 +24,16 @@ export function Hero() {
       <div className="relative z-10 flex h-full flex-col items-center justify-center text-center text-white">
         <div className="container max-w-4xl animate-fade-in-up space-y-6">
           <h1 className="font-headline text-4xl font-bold tracking-tight text-primary-foreground md:text-6xl lg:text-7xl">
-            Odkryj swoją drogę do pełni potencjału.
+            A gdyby dało się realizować plany z poczuciem lekkości i spokoju?
           </h1>
-          <p className="text-lg text-primary-foreground/80 md:text-xl">
-            Indywidualny coaching dla profesjonalistów i osób pragnących
-            świadomego rozwoju.
+          <p className="mx-auto max-w-3xl text-xl leading-8 text-primary-foreground/90 md:text-2xl md:leading-9">
+            Coaching ICF dla tych, którzy chcą odnaleźć balans między
+            działaniem
+            <br />
+            a wewnętrznym spokojem. Poukładaj priorytety i zacznij tworzyć
+            codzienność, w której czujesz, że jesteś na właściwej drodze.
           </p>
-          <Button size="lg" asChild>
+          <Button size="lg" className="px-8 py-6 text-base" asChild>
             <Link href="#cta">Umów bezpłatną konsultację</Link>
           </Button>
         </div>
