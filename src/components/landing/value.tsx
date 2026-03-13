@@ -33,8 +33,7 @@ export function Value() {
             Co zyskasz dzięki współpracy?
           </h2>
           <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
-            Inwestycja w siebie to najlepsza decyzja, jaką możesz podjąć. Zobacz,
-            jak mogę Ci pomóc.
+            Inwestycja w siebie to najlepsza decyzja, jaką możesz podjąć.
           </p>
         </div>
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 md:grid-cols-3">

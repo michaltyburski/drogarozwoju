@@ -14,7 +14,7 @@ const pricingTiers = [
   {
     name: 'Konsultacja Wstępna',
     price: 'Bezpłatna',
-    description: 'Poznajmy się i sprawdźmy, jak mogę Ci pomóc.',
+    description: 'Poznamy się i zdecydujemy co sprawdzi się najlepiej.',
     features: [
       '30-45 minut rozmowy online',
       'Omówienie Twoich celów',
