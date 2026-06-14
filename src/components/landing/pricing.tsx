@@ -25,7 +25,7 @@ const pricingTiers = [
   },
   {
     name: 'Sesja Pojedyncza',
-    price: '250 PLN',
+    price: '180 zł',
     description: 'Gdy potrzebujesz doraźnego wsparcia lub nowej perspektywy.',
     features: [
       '60-75 minut sesji online',
@@ -36,11 +36,12 @@ const pricingTiers = [
     featured: false,
   },
   {
-    name: 'Pakiet 4 Sesji',
-    price: '900 PLN',
+    name: 'Pakiet 3 Sesji',
+    price: '450 zł',
+    savings: 'oszczędzasz 17%',
     description: 'Regularne spotkania, które pomagają utrzymać kierunek.',
     features: [
-      '4 sesje po 60-75 minut',
+      '3 sesje po 60-75 minut',
       'Regularne spotkania co 1-2 tygodnie',
       'Ciągłość i pogłębiony proces',
     ],
@@ -70,7 +71,14 @@ export function Pricing() {
                 <CardDescription>{tier.description}</CardDescription>
               </CardHeader>
               <CardContent className="flex-1">
-                <p className="text-4xl font-bold mb-4">{tier.price}</p>
+                <p className="mb-4 text-4xl font-bold">
+                  {tier.price}
+                  {'savings' in tier && (
+                    <span className="ml-2 align-middle text-sm font-medium text-muted-foreground">
+                      ({tier.savings})
+                    </span>
+                  )}
+                </p>
                 <ul className="space-y-2">
                   {tier.features.map((feature) => (
                     <li key={feature} className="flex items-center gap-2">

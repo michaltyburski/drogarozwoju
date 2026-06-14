@@ -30,10 +30,10 @@ export function Value() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">
-            Co zyskasz dzięki współpracy?
+            Przestrzeń na Twoje decyzje i kierunek
           </h2>
           <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
-            Inwestycja w siebie to najlepsza decyzja, jaką możesz podjąć.
+            Współpraca jest czasem na zatrzymanie się, nazwanie tego, co dla Ciebie ważne, i sprawdzenie, jakie kroki są zgodne z Tobą.
           </p>
         </div>
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 md:grid-cols-3">

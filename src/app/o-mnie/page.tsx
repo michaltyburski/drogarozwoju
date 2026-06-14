@@ -7,6 +7,7 @@ import { Cta } from '@/components/landing/cta';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
 import { siteConfig } from '@/lib/seo';
+import { AboutCredentials } from './about-credentials';
 
 export const metadata: Metadata = {
   title: 'O mnie',
@@ -42,66 +43,87 @@ export default function AboutMePage() {
       <Header />
       <main className="flex-1">
         <section className="py-16 sm:py-24">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 items-start gap-12 md:grid-cols-3">
-              <div className="md:col-span-1">
+          <div className="container mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+            <div className="space-y-6">
+              <div className="text-lg leading-8 text-muted-foreground">
                 {aboutImage && (
-                  <div className="relative aspect-[3/4] w-full max-w-sm mx-auto">
+                  <div className="relative mb-6 aspect-[4/3] w-full overflow-hidden rounded-lg shadow-lg sm:float-left sm:mb-4 sm:mr-8 sm:mt-1 sm:w-[min(42%,22rem)]">
                     <Image
                       src={aboutImage.imageUrl}
                       alt="Michał Tyburski, coach"
                       fill
-                      className="rounded-lg object-cover shadow-lg"
+                      className="object-cover"
+                      sizes="(min-width: 1024px) 350px, (min-width: 640px) 42vw, 100vw"
                       data-ai-hint={aboutImage.imageHint}
                     />
                   </div>
                 )}
+                <p className="text-xl font-semibold text-foreground">
+                  Mam na imię Michał.
+                </p>
+                <p className="mt-4">
+                  Miałem w życiu taki moment, w którym w pewnym sensie doszedłem do ściany.
+                </p>
+                <p className="mt-4">
+                  Przez jakiś czas próbowałem ją po prostu przepchnąć. Później zacząłem w nią uderzać coraz mocniej. Oczywiście do przodu, bo tylko tak wtedy umiałem.
+                </p>
+                <p className="mt-4">
+                  Chwilę zajęło mi odkrycie, że nie każdą przeszkodę da się pokonać siłą. Czasami trzeba się zatrzymać, rozejrzeć dookoła i zadać sobie pytanie, czy problemem jest sama ściana, czy sposób, w jaki próbujemy przez nią przejść.
+                </p>
+                <p className="mt-4">
+                  Od tamtej pory fascynuje mnie pytanie:
+                </p>
+                <p className="mt-4 text-xl font-semibold text-foreground">
+                  Jak żyć w sposób świadomy, spokojny i zgodny ze sobą?
+                </p>
+                <p className="mt-4">
+                  Nie ma na to jednego, gotowego przepisu, mimo że nie brakuje ludzi, którzy twierdzą, że taki posiadają.
+                </p>
+                <p className="mt-4">
+                  Moim zdaniem ta plansza ma zbyt wiele ruchomych części, aby móc pewnego dnia powiedzieć: „Już wszystko wiem”.
+                </p>
+                <p className="mt-4">
+                  Dlatego sam regularnie wracam do pytań o to, co teraz jest dla mnie naprawdę ważne, jak podejmować decyzje w zgodzie ze sobą i jak budować życie, które naprawdę ma sens.
+                </p>
+                <p className="mt-4">
+                  Z czasem odkryłem, że odpowiedzi na te pytania rzadko pojawiają się wtedy, gdy próbujemy znaleźć je jak najszybciej. Częściej przychodzą wtedy, gdy zatrzymamy się na chwilę, zmienimy perspektywę i stworzymy przestrzeń do przyjrzenia się temu, co naprawdę myślimy, czujemy i czego potrzebujemy.
+                </p>
+                <p className="mt-4">
+                  Problem polega na tym, że samemu jest to zaskakująco trudne.
+                </p>
+                <p className="mt-4">
+                  Każdy z nas patrzy na świat przez własne doświadczenia, przekonania i historie, które nosi w sobie od lat. Trudno zobaczyć całą planszę, kiedy stoi się na jednym z jej pól.
+                </p>
+                <p className="mt-4">
+                  Właśnie dlatego tak bardzo cenię dobre rozmowy.
+                </p>
+                <p className="mt-4">
+                  Takie, które nie polegają na dawaniu rad ani gotowych odpowiedzi. Takie, które pozwalają spojrzeć na własną sytuację z nowej perspektywy. Czasem szerzej, dostrzegając cały obraz. Czasem bardziej szczegółowo, przyglądając się jednej konkretnej rzeczy, której wcześniej nie zauważaliśmy.
+                </p>
+                <p className="mt-4">
+                  To doświadczenie pokazało mi, jak wiele może zmienić rozmowa prowadzona z ciekawością, uważnością i bez potrzeby udowadniania czegokolwiek.
+                </p>
+                <p className="mt-4">
+                  Nie jestem osobą, która powie Ci, co masz zrobić. Bardziej interesuje mnie wspólne poszukiwanie perspektywy, która pozwoli Ci lepiej zrozumieć własną sytuację i podjąć decyzje, które będą naprawdę Twoje.
+                </p>
+                <p className="mt-4">
+                  Jeśli stoisz przed zmianą, ważną decyzją albo po prostu czujesz, że chcesz odzyskać większą jasność co do kierunku, w którym zmierzasz, chętnie będę Ci w tym towarzyszył.
+                </p>
               </div>
-              <div className="space-y-6 md:col-span-2">
-                <div className="space-y-4 text-lg text-muted-foreground">
-                  <p className="text-xl font-semibold text-foreground">
-                    Mam na imię Michał i przez wiele lat żyłem tak, jak myślałem, że „trzeba”.
-                  </p>
-                  <p>
-                    Realizowałem kolejne cele, miałem dobrą pracę, znajomych, plany zakładania rodziny ... ale w środku czułem, że coś jest nie tak.
-                  </p>
-                  <p>
-                    Początkowo nie wiedziałem co to jest. Z zewnątrz wszystko wyglądało dobrze ale w środku był głos, który mówił, że ukrywam się za maskami i nie jestem w zgodzie ze sobą.
-                  </p>
-                  <p>
-                    Na początku ten głos tylko szeptał. Łatwo go było zagłuszyć. Potem zaczął krzyczeć i trząść całym moim życiem, które ostatecznie zaczęło się walić.
-                  </p>
-                  <p>
-                    Aż w końcu przyszedł moment, kiedy zrozumiałem, że zmiana nie wydarzy się sama. Zacząłem się zatrzymywać i częściej pytać siebie, czego naprawdę chcę. To nie była prosta droga — czasem było więcej znaków zapytania niż odpowiedzi. Próbowałem różnych metod, warsztatów, doświadczeń. Szukałem głównie na zewnętrz, ale ostatecznie najwięcej odnalazłem w sobie.
-                    I właśnie wtedy zrozumiałem coś ważnego: trwała zmiana nie zaczyna się na zewnątrz. Zaczyna się w środku — od samoświadomości.
-                  </p>
-                  <p>
-                    Dziś towarzyszę ludziom w procesie odkrywania tego, co jest ich własne. 
-                    Pomagam w nazywaniu wartości i projektowaniu życia, które jest spójne i pełne sensu.
-                  </p>
-                  <p>
-                    Nie daję gotowych odpowiedzi, bo wierzę, że każdy je w sobie ma.
-                    Moim zadaniem jest stworzyć przestrzeń, w której możesz usłyszeć siebie wyraźniej.
-                  </p>
-                   <p>
-                    Wiem, jak trudno zrobić pierwszy krok, kiedy coś w środku woła o zmianę. Wiem też, jak ogromną różnicę robi to, gdy obok jest ktoś — spokojny, uważny, wspierający.
-                  </p>
-                  <p>
-                    Jeśli czujesz, że to dobry moment, żeby przyjrzeć się sobie i temu, dokąd chcesz iść, jestem tu, by Ci w tym towarzyszyć.
-                  </p>
+              <Separator className="clear-both my-8" />
+              <div className="space-y-4 rounded-lg bg-secondary p-6">
+                <h3 className="font-semibold text-secondary-foreground">
+                  Moje doświadczenie i kwalifikacje
+                </h3>
+                <p className="text-muted-foreground">
+                  Jestem certyfikowanym coachem ICF. Ukończyłem szereg szkoleń i warsztatów pogłębiających moje umiejętności. Aktywnie współtworzę kręgi rozwojowe, organizuję męskie zjazdy i prowadzę newsletter.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <Badge variant="secondary">Certyfikowany Coach ICF</Badge>
+                  <Badge variant="secondary">Facylitator Kręgów</Badge>
+                  <Badge variant="secondary">Rozwój Osobisty</Badge>
                 </div>
-                <Separator className="my-8" />
-                <div className="space-y-4 rounded-lg bg-secondary p-6">
-                    <h3 className="font-semibold text-secondary-foreground">Moje doświadczenie i kwalifikacje</h3>
-                    <p className="text-muted-foreground">
-                      Jestem certyfikowanym coachem ICF. Ukończyłem szereg szkoleń i warsztatów pogłębiających moje umiejętności. Aktywnie współtworzę kręgi rozwojowe, organizuję męskie zjazdy i prowadzę newsletter.
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                        <Badge variant="secondary">Certyfikowany Coach ICF</Badge>
-                        <Badge variant="secondary">Facylitator Kręgów</Badge>
-                        <Badge variant="secondary">Rozwój Osobisty</Badge>
-                    </div>
-                </div>
+                <AboutCredentials />
               </div>
             </div>
           </div>

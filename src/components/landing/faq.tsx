@@ -19,7 +19,7 @@ const faqs = [
   {
     question: 'Ile trwa proces coachingowy?',
     answer:
-      'Długość procesu coachingowego jest indywidualna i zależy od Twoich celów. Zazwyczaj rekomenduję serię od 6 do 12 sesji, odbywających się co 1-2 tygodnie. Pozwala to na głęboką pracę i utrwalenie pozytywnych zmian.',
+      'To zależy od Twojego celu, tematu i tempa pracy. Na początek sugeruję 3 pełne sesje w odstępach 1-2 tygodni. To nie musi być deklaracja na długi proces - często już po 3 spotkaniach pojawia się większa jasność, konkretne wnioski i pierwsze efekty. Po tym czasie wspólnie weryfikujemy kierunek i decydujesz, czy chcesz zakończyć pracę, czy kontynuować ją dalej i pogłębiać kolejne obszary.',
   },
   {
     question: 'Czy sesje odbywają się online?',
