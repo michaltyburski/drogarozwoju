@@ -13,6 +13,6 @@ export async function getMotivationalSnippet(): Promise<string> {
     }
 
     // Provide a graceful fallback snippet in case of an error
-    return 'Zacznij swoją podróż ku lepszemu jutru już dziś.';
+    return 'Pierwszy krok nie musi być wielki. Wystarczy zarezerwować rozmowę i sprawdzić, czy to dobry moment na zmianę.';
   }
 }

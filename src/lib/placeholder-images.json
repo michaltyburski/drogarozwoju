@@ -39,8 +39,8 @@
     {
       "id": "about-me-portrait",
       "description": "Portrait of the coach for the about me page.",
-      "imageUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwb3J0cmFpdCUyMG1hbGV8ZW58MHx8fHwxNzcxMTYxMjY3fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "male portrait"
+      "imageUrl": "/images/about-me-portrait.jpg",
+      "imageHint": "coach portrait"
     }
   ]
 }

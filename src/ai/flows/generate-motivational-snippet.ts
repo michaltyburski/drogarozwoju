@@ -27,7 +27,8 @@ const GenerateMotivationalSnippetOutputSchema = z.object({
 });
 export type GenerateMotivationalSnippetOutput = z.infer<typeof GenerateMotivationalSnippetOutputSchema>;
 
-const FALLBACK_SNIPPET = 'Zacznij swoją podróż ku lepszemu jutru już dziś.';
+const FALLBACK_SNIPPET =
+  'Pierwszy krok nie musi być wielki. Wystarczy zarezerwować rozmowę i sprawdzić, czy to dobry moment na zmianę.';
 
 let generateMotivationalSnippetFlow:
   | ((
@@ -50,7 +51,7 @@ function getGenerateMotivationalSnippetFlow() {
     name: 'motivationalSnippetPrompt',
     input: { schema: GenerateMotivationalSnippetInputSchema },
     output: { schema: GenerateMotivationalSnippetOutputSchema },
-    prompt: `Jesteś ekspertem w motywowaniu i rozwoju osobistym. Twoim zadaniem jest stworzenie krótkiego, subtelnego i inspirującego cytatu motywacyjnego w języku polskim, który promuje rozwój osobisty i profesjonalizm. Cytat powinien być zwięzły i zachęcający do działania, ale bez używania zbyt agresywnego języka sprzedażowego.
+    prompt: `Stwórz krótki, spokojny cytat w języku polskim do sekcji umawiania konsultacji coachingowej. Styl ma być neutralny, uważny i skoncentrowany na kliencie. Unikaj sloganów, obietnic szybkiej zmiany, słów typu "sukces", "lepsze jutro", "podróż" i agresywnego języka sprzedażowego. Cytat powinien zapraszać do zatrzymania się, odzyskania jasności i zrobienia następnego kroku.
 
 Wygeneruj odpowiedź w formacie JSON zgodnym ze schematem wyjściowym.`,
   });

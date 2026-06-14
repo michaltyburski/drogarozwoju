@@ -15,7 +15,8 @@ import { cn } from '@/lib/utils';
 
 const navLinks = [
   { href: '/#wartosci', label: 'Wartości' },
-  { href: '/#opinie', label: 'Opinie' },
+  // Restore when the testimonials section is visible again.
+  // { href: '/#opinie', label: 'Opinie' },
   { href: '/#jak-pracuje', label: 'Jak pracuję' },
   { href: '/#oferta', label: 'Oferta' },
   { href: '/#faq', label: 'FAQ' },
